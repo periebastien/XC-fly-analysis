@@ -2,6 +2,23 @@
 
 Projet de recherche sur les ascendances en parapente à partir de traces IGC et GPX. L’objectif est de séparer la dérive au cours du temps du décalage dû au temps nécessaire pour gagner de la hauteur. Analyse après vol uniquement.
 
+## Licences / Licensing
+
+© 2026 Bastien Périé, dans la mesure des droits qu'il détient / to the extent of the rights held.
+
+| Périmètre / Scope | Licence |
+|---|---|
+| Code source, scripts, tests et exemples logiciels originaux / Original source code, scripts, tests and software examples | [PolyForm Noncommercial 1.0.0](LICENSE) |
+| Rapports de recherche originaux (PDF et Markdown) et leurs graphiques originaux dans `docs/` / Original research reports (PDF and Markdown) and their original figures in `docs/` | [CC BY-NC 4.0 International](docs/LICENSE) |
+
+Le code peut être étudié, modifié et redistribué selon les conditions de la licence PolyForm. Les rapports peuvent être partagés et adaptés à des fins non commerciales avec attribution à Bastien Périé, mention de la licence et indication des modifications. Pour tout usage commercial nécessitant une autorisation supplémentaire, contacter le titulaire via GitHub.
+
+The code is source-available under the PolyForm Noncommercial license; the research reports are licensed separately under CC BY-NC 4.0. For commercial permissions beyond the applicable license, contact the rights holder via GitHub.
+
+**Exclusions / Exclusions:** ces licences n'accordent aucun droit sur les traces IGC/GPX de tiers, les données XContest ou Airtribune, les cartes, fonds cartographiques, dépendances ou autres contenus appartenant à des tiers. Leurs propres conditions restent applicables. Les fichiers de données et tableaux CSV distincts des rapports ne sont pas inclus dans la licence des rapports, sauf indication expresse. Les faits et résultats numériques ne deviennent pas protégés par le droit d'auteur du seul fait de ces mentions. / Neither license grants rights in third-party material, including flight tracks, provider data, maps and dependencies. Separate datasets and CSV files are not included in the report license unless expressly indicated.
+
+Le projet est destiné à la recherche et à l'analyse après vol, non à la navigation ou à des décisions de sécurité en vol. / This project is intended for research and post-flight analysis, not for navigation or in-flight safety decisions.
+
 ## Chelan — V2 : profil du vent par tour
 
 [Protocole, résultats et limites V2](docs/chelan-v2.md) · [Données agrégées V2](resultats/derive-v2/)
