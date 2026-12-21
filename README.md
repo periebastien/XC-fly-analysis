@@ -38,3 +38,7 @@ Les observations individuelles restent locales. Les indices journaliers suivent 
 Les scripts facultatifs de restitution utilisent requirements-tools.txt. Le script tools/rapport.py lit les résultats agrégés et attend les polices Lato_400Regular.ttf et Lato_700Bold.ttf dans le dossier indiqué par LATO_DIR. Le script tools/bassano.py attend en argument le fichier de référence flat-xcontest-8.01.igc mentionné dans la documentation du prototype. Les sorties vont dans generated/.
 
 Pour reproduire les mesures de performance sous Linux, lancer `OPENBLAS_NUM_THREADS=1 python benchmarks/bench.py vols-test` avec les trois IGC de référence. Les tests répètent ces fichiers avec et sans terrain artificiel. Sur huit processus, le temps moyen ramené à une trace était de 0,0265 s sans relief et 0,1662 s pour 15 scénarios. Un essai séparé avec un scénario donnait 0,0357 s. Ces débits excluent les transferts, la base de données et les comparaisons entre pilotes.
+
+## Étude de dérive sur trois saisons
+
+La [méthode de calcul et les commandes de reproduction](docs/methode.md) détaillent le filtrage, les comparaisons par journée et la validation temporelle. Les tests incluent un cas simulé où le déplacement par seconde reste identique alors que le décalage par 100 m gagnés diminue.
