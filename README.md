@@ -2,6 +2,12 @@
 
 Projet de recherche sur les ascendances en parapente à partir de traces IGC et GPX. L’objectif est de séparer la dérive au cours du temps du décalage dû au temps nécessaire pour gagner de la hauteur. Analyse après vol uniquement.
 
+## Chelan — V2 : profil du vent par tour
+
+[Protocole, résultats et limites V2](docs/chelan-v2.md) · [Données agrégées V2](resultats/derive-v2/)
+
+Même corpus de 3 255 traces (26 journées) ; vent recalculé par tour, dans des couches de 100 m, fenêtres adaptées de ±1 à ±5 min, interpolation des composantes vectorielles et exclusion du vol cible. Sur 20 599 séquences comparables, 976 paires donnent une dérive de 3,11 m/s dans les deux classes de montée (1,40 contre 2,81 m/s) et un décalage de 285 contre 122 m par 100 m gagnés (−57 %). La pente ajustée de la dérive est de +0,059 [−0,004 ; +0,124] m/s par m/s de montée ; la comparaison à échantillon commun et la validation 2026 ne démontrent pas un ralentissement propre aux ascendances puissantes. Les résultats V1 ci-dessous restent accessibles.
+
 ## Chelan 2024–2026
 
 [Rapport en français](docs/derive-chelan.pdf) · [English research summary](docs/chelan-drift-en.md) · [Résultats par journée](resultats/derive/journees.csv) · [Méthode](docs/methode.md)
