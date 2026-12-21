@@ -1,0 +1,13 @@
+period,days,target,rho
+2024-2025,19,wind_mean,-0.429825
+2024-2025,19,parallel_mean,-0.392982
+2024-2025,19,ratio_mean,-0.405263
+2024-2025,19,distance100_median,-0.594737
+2026,7,wind_mean,-0.178571
+2026,7,parallel_mean,-0.142857
+2026,7,ratio_mean,0.035714
+2026,7,distance100_median,-0.571429
+2024-2026,26,wind_mean,-0.308718
+2024-2026,26,parallel_mean,-0.273162
+2024-2026,26,ratio_mean,-0.285470
+2024-2026,26,distance100_median,-0.586325

@@ -5,6 +5,19 @@ from derive import robust_slope,references,metrics,clusters
 from statistiques import paired_groups,slope
 
 class TestDrift(unittest.TestCase):
+    def test_partial_duplicates(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from controle_doublons import select
+        with TemporaryDirectory() as root:
+            a,b,c,d = [Path(root)/k for k in 'abcd']
+            for path,key,n in [(a,'long',6),(b,'short',4),(c,'short',4),(d,'other',2)]:
+                path.write_text(json.dumps(dict(digest=key, turns=[[i,1,1] for i in range(n)])))
+            skip,unique = select([c,a,b,d])
+            self.assertEqual(skip,{b})
+            self.assertEqual(set(unique)-skip,{a,d})
+
     def test_slope(self):
         time=np.array([0,20,45,65,90,120])
         xy=time[:,None]*np.array([3,-1])+[100,200]

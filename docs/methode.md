@@ -45,3 +45,24 @@ python statistiques.py data/episodes --sortie data/bilan --validation
 ```
 
 Le contrôle d’inventaire exige le nombre de fichiers prévu pour chaque date. Avant toute diffusion, ne retenir que les tables agrégées. Les centres des tours restent des données de trajectoire. Les résultats servent à l’étude après vol.
+
+## Contrôle exploratoire des enregistrements partiels
+
+Après l’analyse principale, une seconde vérification a recherché des extraits de vol communs à plusieurs fichiers. Après retrait des doublons stricts, deux traces d’une même journée sont considérées comme suspectes si elles partagent au moins trois centres de tours aux mêmes instants, arrondis au dixième de seconde et à cinq décimales de degré. On conserve en priorité la trace qui contient le plus de tours. Ce filtre vise les répétitions de données, il ne permet pas de reconnaître toutes les traces d’un même pilote enregistrées avec deux appareils.
+
+Pour les dates concernées, on recalcule entièrement les vents de référence et les groupes. La suppression supplémentaire de 37 fichiers ramène le nombre de séquences à 21 610. La pente passe de −0,006 à −0,003 m/s par m/s de montée. [Table de contrôle](../resultats/derive/doublons.csv).
+
+```bash
+python controle_doublons.py observations data/episodes data/bilan/doublons.csv
+python tools/rapport_derive.py data/bilan generated/derive-chelan.pdf
+```
+
+Le rapport utilise les polices Lato indiquées dans le README. Les textes d’interprétation du rapport sont spécifiques aux trois saisons de Chelan. Pour une autre étude, vérifier leur validité avant diffusion.
+
+## Interprétation et limites
+
+Sur les 26 jours, la moyenne des rapports entre dérive et vent atteint 85,2 %. Il serait prématuré de transformer ce chiffre en constante physique. Les estimations de vent reposent elles-mêmes sur des pilotes en spirale. Leurs mesures peuvent être affectées par la même ascendance. Les passages rectilignes n’ont pas servi de référence indépendante. La montée nette dépend aussi de la voile, du pilotage et du centrage.
+
+Avec des voisins situés entre 250 m et 1 km, la pente ajustée est de −0,040 sur 2024–2025 et −0,119 sur 2026. Pour l’ensemble des dates, la pente vaut −0,062 avec un intervalle à 95 % de −0,121 à +0,006. La sélection des séquences change aussi. Ce résultat secondaire mérite une réplication avec une mesure de vent extérieure aux ascendances. Les intervalles des variantes ne sont pas corrigés pour les comparaisons multiples.
+
+Les données sont issues de six compétitions sur un seul site en juin. Le jeu retenu favorise les situations de vol en groupe et les vents mesurables. Le détecteur compte les segments retenus et les exclusions en aval. Il ne permet pas de compter les spirales réelles manquées sous vent fort, en changement de sens ou lors d’un recentrage. La séparation à 250 m ne garantit pas que les pilotes soient dans des noyaux différents. Aucun déclencheur au sol ni modèle de relief n’a été utilisé pour le bilan de 2024 à 2026.

@@ -2,11 +2,28 @@
 
 Projet de recherche sur les ascendances en parapente à partir de traces IGC et GPX. L’objectif est de séparer la dérive au cours du temps du décalage dû au temps nécessaire pour gagner de la hauteur. Analyse après vol uniquement.
 
-## État du projet
+## Chelan 2024–2026
 
-Le prototype détecte les spirales, estime le vent et simule des départs de thermiques lorsque des dalles de relief sont disponibles. L’essai de Chelan 2025 a traité 510 traces sur six journées. Sur 540 montées de 207 vols, la correction du vent ramène de 197 m à 87 m l’erreur médiane sur la position d’un tour antérieur, pour un dénivelé médian de 174 m. Le déclencheur au sol et l’effet propre de la puissance restent à évaluer.
+[Rapport en français](docs/derive-chelan.pdf) · [English research summary](docs/chelan-drift-en.md) · [Résultats par journée](resultats/derive/journees.csv) · [Méthode](docs/methode.md)
 
-Le [protocole proposé](docs/protocole.md) et l’[inventaire des 26 journées](inventaire-chelan.csv) préparent l’étude des saisons 2024 à 2026. Aucun résultat de cette étude élargie n’est présenté ici.
+Sur les 3 255 enregistrements IGC de 26 journées de compétition à Chelan, 22 073 séquences de montée disposent de mesures comparables. La montée moyenne journalière des pilotes sur ces séquences varie de 1,28 à 2,52 m/s.
+
+| Moyennes sur 1 147 paires de groupes de spirales | Montées plus faibles | Montées plus fortes |
+|---|---:|---:|
+| Vent local estimé | 3,67 m/s | 3,67 m/s |
+| Montée nette du pilote | 1,45 m/s | 2,89 m/s |
+| Déplacement des centres dans le sens du vent | 3,12 m/s | 3,17 m/s |
+| Décalage par 100 m gagnés | 276 m | 122 m |
+
+À gain d’altitude égal, le décalage moyen diminue de **56 %**. Une montée rapide raccourcit le temps de dérive. Les distances sont calculées pour chaque séquence avant la mise en moyenne. La comparaison par paires donne le même poids à chaque journée.
+
+L’analyse ajustée sur les 26 journées estime une variation de **−0,006 m/s** de dérive pour +1 m/s de montée, avec un intervalle à 95 % de −0,065 à +0,059 m/s. Les données ne permettent donc pas de conclure que les ascendances fortes se déplacent plus lentement. Les centres des spirales suivent les pilotes et le vent de référence provient d’autres pilotes en virage. La position du noyau et le vent hors ascendance restent à mesurer indépendamment.
+
+La [validation sur 2026](resultats/derive/prediction-2026.csv) donne une erreur absolue moyenne de 0,9121 m/s avec le modèle de référence et 0,9114 m/s en ajoutant la montée. Pour une future carte, il est justifié de modéliser le temps de montée. Un facteur de ralentissement supplémentaire lié à la puissance demande d’autres observations. Le relief et les déclencheurs au sol restent à étudier.
+
+## Essai initial
+
+Le prototype détecte les spirales, estime le vent et simule des départs de thermiques lorsque des dalles de relief sont disponibles. L’essai initial porte sur 510 traces de six journées de 2025, incluses dans l’étude élargie. Sur 540 montées de 207 vols, la correction du vent ramène de 197 m à 87 m l’erreur médiane sur la position d’un tour antérieur, pour un dénivelé médian de 174 m. Ce test ne mesure pas l’erreur de localisation au sol.
 
 ## Exécuter le prototype
 
@@ -41,4 +58,4 @@ Pour reproduire les mesures de performance sous Linux, lancer `OPENBLAS_NUM_THRE
 
 ## Étude de dérive sur trois saisons
 
-La [méthode de calcul et les commandes de reproduction](docs/methode.md) détaillent le filtrage, les comparaisons par journée et la validation temporelle. Les tests incluent un cas simulé où le déplacement par seconde reste identique alors que le décalage par 100 m gagnés diminue.
+Le [protocole initial](docs/protocole.md) et l’[inventaire](inventaire-chelan.csv) donnent le cadre de l’étude. La [méthode de calcul et les commandes de reproduction](docs/methode.md) détaillent le filtrage, les comparaisons par journée et la validation temporelle. Les tests incluent un cas simulé où le déplacement par seconde reste identique alors que le décalage par 100 m gagnés diminue.

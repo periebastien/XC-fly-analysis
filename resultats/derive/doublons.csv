@@ -1,0 +1,4 @@
+period,spec,target,days,cases,clusters,positive_days,effect,low,high,additional_exclusions
+2024-2026,tours_communs,parallel,26,21610,5318,12,-0.002971,-0.060722,0.060029,37
+2024-2026,tours_communs,ratio,26,21610,5318,13,0.001130,-0.018226,0.021758,37
+2024-2026,tours_communs,horizontal100,26,21610,5318,0,-110.930677,-137.092619,-88.764369,37
